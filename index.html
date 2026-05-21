@@ -1,14 +1,471 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The New York Times - Breaking News, US News, World News and Videos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&amp;family=Literata:wght@400;500;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#454747",
+                      "primary-container": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "muted-text": "#727272",
+                      "inverse-on-surface": "#f0f1f1",
+                      "error-container": "#ffdad6",
+                      "background": "#f9f9f9",
+                      "on-tertiary-fixed-variant": "#484645",
+                      "outline-variant": "#c4c7c7",
+                      "tertiary": "#000000",
+                      "surface": "#f9f9f9",
+                      "outline": "#747878",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface-container": "#eeeeee",
+                      "on-tertiary-fixed": "#1c1b1a",
+                      "surface-bright": "#f9f9f9",
+                      "secondary": "#5d5f5f",
+                      "on-primary-container": "#858383",
+                      "primary": "#000000",
+                      "surface-container-high": "#e8e8e8",
+                      "divider-gray": "#E2E2E2",
+                      "secondary-container": "#dddddd",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#606161",
+                      "tertiary-container": "#1c1b1a",
+                      "tertiary-fixed-dim": "#cac6c3",
+                      "primary-fixed": "#e5e2e1",
+                      "on-tertiary-container": "#868381",
+                      "surface-container-low": "#f3f3f4",
+                      "on-primary-fixed": "#1c1b1b",
+                      "secondary-fixed-dim": "#c6c6c6",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#1a1c1c",
+                      "on-error": "#ffffff",
+                      "on-background": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "surface-dim": "#dadada",
+                      "tertiary-fixed": "#e6e1df",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "inverse-surface": "#2f3131",
+                      "on-surface-variant": "#444748",
+                      "secondary-fixed": "#e2e2e2",
+                      "inverse-primary": "#c8c6c5",
+                      "news-red": "#D0021B"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-margin": "40px",
+                      "inline-md": "16px",
+                      "column-gap": "24px",
+                      "inline-sm": "8px",
+                      "rule-weight": "1px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Source Serif 4"],
+                      "display-lg": ["Source Serif 4"],
+                      "headline-sm": ["Source Serif 4"],
+                      "headline-md": ["Source Serif 4"],
+                      "body-lg": ["Literata"],
+                      "body-md": ["Literata"],
+                      "caption": ["Libre Franklin"],
+                      "label-std": ["Libre Franklin"],
+                      "label-caps": ["Libre Franklin"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["28px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                      "label-std": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #ffffff;
+            color: #121212;
+            -webkit-font-smoothing: antialiased;
+        }
+        .rule-bold { border-bottom: 2px solid #121212; }
+        .rule-light { border-bottom: 1px solid #E2E2E2; }
+        .vertical-rule { border-right: 1px solid #E2E2E2; }
+        .hover-underline:hover h2, .hover-underline:hover h3, .hover-underline:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; }
+        .masthead-border { border-bottom: 1px solid #121212; border-top: 1px solid #121212; }
+        .utility-nav-border { border-bottom: 1px solid #E2E2E2; }
+    </style>
 </head>
-<body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
-</body>
-</html>
+<body class="font-body-md text-body-md">
+<!-- Header Section -->
+<header class="max-w-[1280px] mx-auto px-4">
+<!-- Utility Bar -->
+<div class="flex justify-between items-center py-2 utility-nav-border">
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-[18px] cursor-pointer">search</span>
+<div class="hidden md:flex gap-4">
+<span class="font-label-caps text-[10px] cursor-pointer hover:opacity-70">U.S.</span>
+<span class="font-label-caps text-[10px] cursor-pointer hover:opacity-70">INTERNATIONAL</span>
+<span class="font-label-caps text-[10px] cursor-pointer hover:opacity-70">CANADA</span>
+<span class="font-label-caps text-[10px] cursor-pointer hover:opacity-70">ESPAÑOL</span>
+</div>
+</div>
+<div class="flex gap-3 items-center">
+<button class="bg-primary text-on-primary font-label-caps text-[11px] px-3 py-1.5 font-bold tracking-wider">SUBSCRIBE FOR $1/WEEK</button>
+<button class="font-label-caps text-[11px] px-3 py-1.5 border border-primary font-bold tracking-wider">LOG IN</button>
+</div>
+</div>
+<!-- Masthead -->
+<div class="py-6 flex flex-col items-center">
+<div class="w-full flex justify-between items-end mb-2">
+<div class="flex flex-col text-[12px] font-label-std">
+<span class="font-bold">Wednesday, May 20, 2026</span>
+<span class="text-muted-text">Today’s Paper</span>
+</div>
+<div class="hidden md:flex flex-col items-end text-[12px] font-label-std">
+<span class="font-bold">72°F</span>
+<span class="text-muted-text">NY 78° / 64°</span>
+</div>
+</div>
+<h1 class="font-display-lg text-[64px] md:text-[84px] leading-none text-center select-none" style="font-family: 'Source Serif 4', serif; font-weight: 700;">
+            The New York Times
+        </h1>
+</div>
+<!-- Main Navigation Bar -->
+<nav class="masthead-border py-1.5 mb-1 flex justify-center items-center gap-4 overflow-x-auto whitespace-nowrap scrollbar-hide">
+<a class="text-[12px] font-label-std hover:underline" href="#">U.S.</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">World</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Business</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Arts</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Lifestyle</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Opinion</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Audio</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Games</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Cooking</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">Wirecutter</a>
+<a class="text-[12px] font-label-std hover:underline" href="#">The Athletic</a>
+</nav>
+<div class="border-b-[3px] border-primary mb-1"></div>
+</header>
+<main class="max-w-[1280px] mx-auto px-4 py-2">
+<!-- Live Ticker -->
+<div class="flex items-center gap-4 py-2 border-b border-divider-gray mb-6 text-[12px]">
+<span class="flex items-center gap-1 font-label-caps text-news-red font-bold">
+<span class="w-2 h-2 bg-news-red rounded-full animate-pulse"></span> LIVE
+        </span>
+<div class="flex gap-8 overflow-hidden">
+<a class="font-label-std hover:underline font-bold" href="#">Trump Administration Update: 9:27 p.m. ET</a>
+<a class="font-label-std hover:underline font-bold" href="#">N.B.A. Western Conference Finals: Spurs vs. Thunder</a>
+</div>
+</div>
+<!-- Primary Layout: 3 Columns -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Side Stories (3 cols) -->
+<div class="col-span-12 md:col-span-3 flex flex-col gap-5">
+<article class="flex flex-col gap-1.5 hover-underline cursor-pointer group">
+<span class="font-label-caps text-[10px] text-muted-text uppercase tracking-widest">Analysis</span>
+<h3 class="font-headline-sm text-[20px] leading-tight font-bold">Trump’s Government Moves to Spare an Unhappy Taxpayer Named Trump</h3>
+<p class="font-body-md text-on-surface-variant text-[14px] leading-snug">No president has ever used the government to advance his own personal interests and family expansively.</p>
+<span class="font-label-std text-[11px] text-muted-text">7 min read</span>
+</article>
+<div class="rule-light"></div>
+<article class="flex flex-col gap-1.5 hover-underline cursor-pointer">
+<h3 class="font-headline-sm text-[18px] leading-tight font-bold">Jan. 6 Police Officers Sue to Block Trump’s Payout Fund</h3>
+<span class="font-label-std text-[11px] text-muted-text">2 min read</span>
+</article>
+<div class="rule-light"></div>
+<article class="flex flex-col gap-1.5 hover-underline cursor-pointer">
+<h3 class="font-headline-sm text-[18px] leading-tight font-bold">Senate G.O.P. Appears Ready to Drop White House Ballroom Funds From ICE Bill</h3>
+<span class="font-label-std text-[11px] text-muted-text">3 min read</span>
+</article>
+</div>
+<!-- Center Column: Main Story (6 cols) -->
+<div class="col-span-12 md:col-span-6 flex flex-col gap-4 px-0 md:px-6 md:border-x border-divider-gray">
+<article class="flex flex-col gap-4 hover-underline cursor-pointer items-center text-center">
+<h2 class="font-display-lg text-[36px] md:text-[44px] leading-[1.05] font-bold">Trump’s $1.8 Billion Fund Appears to Violate Administration’s Own Policies</h2>
+<div class="w-full aspect-[16/9] relative overflow-hidden bg-surface-container mb-2">
+<img alt="Hero Story Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjAVSn8N0-ukZfdsmitLnz2wpCFdIxcGQ1_TtQvS-zH8rBJXMvUoKshvj4qFQcl6wwYg0w97UP-I1MObjbxHbL0ENy5FZoniz7WsNQ1B0drh_BGZqn95sWTA41nXRnOmexkQ2BBbWtgZuI-ctYI2LbuTq5NK1ahwR3i7vVI9ogixOUYz_9pH2OqmfzmlAy7fcIxIm5r6AS2qRELANptGXophAyWmUtV2O--yBmUmUNPued4uxy_dM2onpQLXs8tkhsWewbes4lTQs"/>
+</div>
+<div class="flex flex-col gap-2 max-w-[90%]">
+<p class="font-body-lg text-[18px] leading-relaxed">The fund that could offer payouts to Trump allies seems to contradict a policy instituted under former Attorney General Pam Bondi last year, legal experts said.</p>
+<span class="font-label-std text-[11px] font-bold text-muted-text uppercase tracking-tight">By ERIC LEE / 6 MIN READ</span>
+</div>
+</article>
+<div class="rule-light mt-4"></div>
+<!-- Sub-stories in center -->
+<div class="grid grid-cols-2 gap-6 pt-4">
+<article class="flex flex-col gap-1.5 hover-underline cursor-pointer">
+<h3 class="font-headline-sm text-[17px] leading-tight font-bold">House Passes Housing Bill, Uniting on a Measure to Bring Down Costs</h3>
+<span class="font-label-std text-[11px] text-muted-text">5 min read</span>
+</article>
+<article class="flex flex-col gap-1.5 hover-underline cursor-pointer">
+<h3 class="font-headline-sm text-[17px] leading-tight font-bold">Thailand Restricts How Long Tourists Can Stay</h3>
+<span class="font-label-std text-[11px] text-muted-text">2 min read</span>
+</article>
+</div>
+</div>
+<!-- Right Column: Sidebar (3 cols) -->
+<div class="col-span-12 md:col-span-3 flex flex-col gap-6">
+<!-- The Great Read -->
+<section class="border border-divider-gray p-4 bg-surface">
+<span class="font-label-caps text-[11px] text-news-red border-b border-news-red pb-0.5 inline-block mb-3">THE GREAT READ</span>
+<article class="hover-underline cursor-pointer">
+<div class="w-full aspect-square mb-3">
+<img alt="Timmy the Whale" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0QjZ0ulfL2RgfYZ92X4MPloIob2dsicMtaOADK3s9n_-eph23wFL3E9MS5dX2y6SgQ4BsFYuE3Bb6cELUJFgNiZnlNe6x2piJV9icLB2FHx9In6NL6KgtKf3hKtn2bkIUgxCpEu5vIfcTHOB_3yhMP1z5AoWCYuMY88zbsaxK5Q0XLUmjAXmmMSmrkF8zar8TU5ZyMErsO-p3-B58Wm2uJkmILQllCIb5tONhoxvMsqdhnKJd0Mro3PdMYnSEOgjFMEKBrJbujEc"/>
+</div>
+<h3 class="font-headline-sm text-[18px] leading-tight font-bold">Timmy the Whale Was Stranded Off the German Coast. Then Things Got Weird.</h3>
+<p class="font-body-md text-[13px] mt-2 text-on-surface-variant leading-snug">A humpback that became stuck in the Baltic Sea seemed to unite a nation in hope.</p>
+</article>
+</section>
+<div class="rule-light"></div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-[12px] border-b border-primary pb-1 font-bold">TRUMP ADMINISTRATION</span>
+<ul class="flex flex-col gap-2.5">
+<li><a class="font-headline-sm text-[15px] font-bold hover:text-muted-text" href="#">Immunity From Tax Audits ›</a></li>
+<li><a class="font-headline-sm text-[15px] font-bold hover:text-muted-text" href="#">Fund for Trump’s Allies ›</a></li>
+<li><a class="font-headline-sm text-[15px] font-bold hover:text-muted-text" href="#">Abortion Pill Lawsuit ›</a></li>
+<li><a class="font-headline-sm text-[15px] font-bold hover:text-muted-text" href="#">Gas Prices Map ›</a></li>
+<li><a class="font-headline-sm text-[15px] font-bold hover:text-muted-text" href="#">Approval Rating Polls ›</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Section Divider -->
+<div class="rule-bold my-10"></div>
+<!-- Section 2: Crisis in Cuba & Opinion -->
+<section class="grid grid-cols-12 gap-8">
+<!-- Crisis in Cuba -->
+<div class="col-span-12 md:col-span-8">
+<div class="flex items-baseline gap-4 mb-5">
+<h2 class="font-label-caps text-[18px] tracking-[0.1em] font-bold">CRISIS IN CUBA</h2>
+<div class="h-[1px] bg-divider-gray flex-grow"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+<!-- Main Feature -->
+<article class="md:col-span-3 flex flex-col gap-4 hover-underline cursor-pointer group">
+<div class="relative overflow-hidden bg-black">
+<img alt="Raúl Castro" class="w-full aspect-video object-cover opacity-85 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjpV-TJ8423w11ZDQNaBx8gAnyotW2Bg-W6ROcqw4bzJb9IEzTI-8mX94MKwaSRQ296cB4XtDos934pu6QiZxVlA9evcZAprUaUBsEqenpo8-MXiG2uAwncQfJcILl6rE13lTPxqQ0W6Y9tkX-SCSy5vrMXd3YRB1XlejsI-EPL-UN1L7XwRZbM9MQYelU63gN5bXTdALIYglsiM4BE3zX98fRtLNyloPAAXpQUOpi0N31128d2J2PZkKL5tdif2S-B8bP3Aehww"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-5xl opacity-80 group-hover:scale-110 transition-transform">play_circle</span>
+</div>
+</div>
+<h3 class="font-headline-md text-[26px] leading-tight font-bold">U.S. Charges Raúl Castro With Murder in Downing of Planes</h3>
+<p class="font-body-md text-[15px] leading-normal text-on-surface-variant">The former president of Cuba, along with five others, was indicted on murder and conspiracy charges in the deaths of four people in 1996.</p>
+<a class="font-label-std text-news-red hover:underline font-bold text-[12px]" href="#">Leer en español</a>
+</article>
+<!-- Secondary list -->
+<div class="md:col-span-2 flex flex-col gap-4">
+<article class="hover-underline cursor-pointer">
+<h4 class="font-headline-sm text-[16px] font-bold">Raúl Castro’s Power</h4>
+<p class="text-[13px] text-muted-text leading-snug">A deep look into the military conglomerate that controls the economy.</p>
+</article>
+<div class="rule-light"></div>
+<article class="hover-underline cursor-pointer">
+<h4 class="font-headline-sm text-[16px] font-bold">Out of Oil: Energy Crisis Paralyzes Cuba</h4>
+</article>
+<div class="rule-light"></div>
+<article class="hover-underline cursor-pointer">
+<h4 class="font-headline-sm text-[16px] font-bold">Nimitz Aircraft Carrier Enters Caribbean as Trump Pressures Cuba</h4>
+</article>
+</div>
+</div>
+</div>
+<!-- Opinion Sidebar -->
+<div class="col-span-12 md:col-span-4 border-l border-divider-gray pl-0 md:pl-8">
+<div class="flex items-baseline mb-5">
+<h2 class="font-label-caps text-[16px] font-bold tracking-tight">OPINION</h2>
+</div>
+<div class="flex flex-col gap-6">
+<article class="hover-underline cursor-pointer">
+<span class="font-label-caps font-bold text-[11px] block mb-1">JEFFREY TOOBIN</span>
+<h3 class="font-headline-sm text-[22px] leading-tight font-bold">Trump Just Pardoned Himself and His Family Forever</h3>
+<span class="text-[11px] text-muted-text mt-1 block">4 min read</span>
+</article>
+<div class="rule-light"></div>
+<article class="hover-underline cursor-pointer">
+<span class="font-label-caps font-bold text-[11px] block mb-1 uppercase">The Editorial Board</span>
+<h3 class="font-headline-sm text-[18px] leading-tight font-bold">There Has Never Been an Example of Presidential Corruption Like This</h3>
+</article>
+<div class="rule-light"></div>
+<article class="hover-underline cursor-pointer">
+<span class="font-label-caps font-bold text-[11px] block mb-1 uppercase">Ivy Meeropol</span>
+<h3 class="font-headline-sm text-[18px] leading-tight font-bold">The Truth About E. Jean Carroll</h3>
+</article>
+</div>
+</div>
+</section>
+<div class="rule-bold my-10"></div>
+<!-- Section 3: Midterms & Tech -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<!-- Midterms -->
+<div>
+<h2 class="font-label-caps text-[13px] border-b-[2px] border-primary pb-1 mb-5 font-bold uppercase tracking-wide">2026 Midterm Elections</h2>
+<article class="flex flex-col gap-4 mb-6">
+<div class="w-full aspect-[3/2] bg-surface-container overflow-hidden grayscale">
+<img alt="Political Rally" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZWIcDPP24jO3lumVfMPIchemsPpXwHWlFLEiFrKn4qm7U7NLwkJdyQKQdFFj1cqus0dEdDjWNnCD20hRu7g_P3HyGvUZ8rYGehfWBMP3TQTbjUT03jvgx6GBTTRbKC711YAFilH1vLxr6ODrD8hTLrmz43ps9GDTGnQKHjeAd8t7Flxhwoug8G-YdUJPUwybunZHEqNk_fyLibbyRvH8D-DnW4kPtpDA4XOP_ve8wfftqeuRT504tkAqUPGmLi8v43bLRLcaDiZ0"/>
+</div>
+<h3 class="font-headline-sm text-[21px] leading-tight font-bold">Trump Gets His Payback, but It Comes at a Cost in Congress</h3>
+<p class="text-[14px] text-on-surface-variant leading-snug">Republican senators are angry President Trump is working to unseat colleagues.</p>
+</article>
+<div class="flex flex-col gap-2.5">
+<a class="font-headline-sm text-[14px] font-bold hover:underline" href="#">› Results in Key Races</a>
+<a class="font-headline-sm text-[14px] font-bold hover:underline" href="#">› Takeaways From Primaries</a>
+<a class="font-headline-sm text-[14px] font-bold hover:underline" href="#">› Changes to Maps</a>
+</div>
+</div>
+<!-- Artificial Intelligence -->
+<div>
+<h2 class="font-label-caps text-[13px] border-b-[2px] border-primary pb-1 mb-5 font-bold uppercase tracking-wide">Artificial Intelligence</h2>
+<article class="flex flex-col gap-3 mb-6">
+<h3 class="font-headline-sm text-[21px] leading-tight font-bold">OpenAI Prepares to File to Go Public in Coming Weeks</h3>
+<p class="text-[14px] text-on-surface-variant leading-snug">One of the most highly anticipated I.P.O.s in what is set to be a major year for Silicon Valley.</p>
+</article>
+<div class="rule-light mb-5"></div>
+<article class="mb-5 hover-underline cursor-pointer">
+<h4 class="font-headline-sm text-[17px] font-bold leading-tight">Meta Lays Off 8,000 Employees, as Effects of A.I. Mount</h4>
+</article>
+<div class="rule-light mb-5"></div>
+<article class="hover-underline cursor-pointer">
+<h4 class="font-headline-sm text-[17px] font-bold leading-tight">Nvidia’s Profit Hits $58.3 Billion as A.I. Boom Gathers Steam</h4>
+</article>
+</div>
+<!-- Latest Polls -->
+<div>
+<h2 class="font-label-caps text-[12px] mb-4 font-bold uppercase text-muted-text">The Latest Polls</h2>
+<div class="flex flex-col">
+<a class="flex justify-between items-center py-3 border-b border-divider-gray group" href="#">
+<span class="font-headline-sm text-[16px] font-bold group-hover:underline">Race for Congress</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+<a class="flex justify-between items-center py-3 border-b border-divider-gray group" href="#">
+<span class="font-headline-sm text-[16px] font-bold group-hover:underline">Calif. Governor</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+<a class="flex justify-between items-center py-3 border-b border-divider-gray group" href="#">
+<span class="font-headline-sm text-[16px] font-bold group-hover:underline">Texas Senate Runoff</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+<div class="mt-8 border border-divider-gray p-3.5 text-center cursor-pointer hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="font-label-caps text-[11px] font-bold tracking-widest">PRIMARY CALENDAR ›</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t-[2px] border-primary py-12 bg-white mt-16">
+<div class="max-w-[1280px] mx-auto px-4">
+<!-- Footer Masthead -->
+<div class="border-b border-divider-gray pb-4 mb-8">
+<h2 class="font-display-lg text-[48px] font-bold select-none" style="font-family: 'Source Serif 4', serif;">The New York Times</h2>
+</div>
+<!-- Site Links -->
+<div class="grid grid-cols-2 md:grid-cols-6 gap-x-8 gap-y-10 mb-12">
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary">NEWS</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline" href="#">Home Page</a></li>
+<li><a class="hover:underline" href="#">World</a></li>
+<li><a class="hover:underline" href="#">U.S.</a></li>
+<li><a class="hover:underline" href="#">Politics</a></li>
+<li><a class="hover:underline" href="#">Election 2026</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary">OPINION</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline" href="#">Today's Opinion</a></li>
+<li><a class="hover:underline" href="#">Columnists</a></li>
+<li><a class="hover:underline" href="#">Editorials</a></li>
+<li><a class="hover:underline" href="#">Guest Essays</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary">ARTS</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline" href="#">Books</a></li>
+<li><a class="hover:underline" href="#">Best Sellers</a></li>
+<li><a class="hover:underline" href="#">Movies</a></li>
+<li><a class="hover:underline" href="#">Television</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary">LIVING</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline" href="#">Cooking</a></li>
+<li><a class="hover:underline" href="#">Real Estate</a></li>
+<li><a class="hover:underline" href="#">Style</a></li>
+<li><a class="hover:underline" href="#">Health</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary">MORE</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline" href="#">Audio</a></li>
+<li><a class="hover:underline" href="#">Games</a></li>
+<li><a class="hover:underline" href="#">Wirecutter</a></li>
+<li><a class="hover:underline" href="#">The Athletic</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="font-label-caps text-[11px] font-bold text-primary uppercase">Subscribe</h5>
+<ul class="flex flex-col gap-1.5 text-[13px] font-label-std text-on-surface">
+<li><a class="hover:underline font-bold" href="#">Home Delivery</a></li>
+<li><a class="hover:underline font-bold" href="#">Digital Subscription</a></li>
+<li><a class="hover:underline font-bold" href="#">Gift Subscriptions</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright and Legal -->
+<div class="border-t border-divider-gray pt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] text-muted-text font-label-std">
+<span class="mr-2">© 2026 The New York Times Company</span>
+<a class="hover:underline" href="#">NYTCo</a>
+<a class="hover:underline" href="#">Contact Us</a>
+<a class="hover:underline" href="#">Accessibility</a>
+<a class="hover:underline" href="#">Work with us</a>
+<a class="hover:underline" href="#">Advertise</a>
+<a class="hover:underline" href="#">T Brand Studio</a>
+<a class="hover:underline" href="#">Your Ad Choices</a>
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Service</a>
+<a class="hover:underline" href="#">Terms of Sale</a>
+<a class="hover:underline" href="#">Site Map</a>
+<a class="hover:underline" href="#">Help</a>
+<a class="hover:underline" href="#">Subscriptions</a>
+</div>
+</div>
+</footer>
+<script>
+    // Interaction states
+    document.querySelectorAll('article').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            // Placeholder for analytics or interaction logic
+        });
+    });
+</script>
+</body></html>
